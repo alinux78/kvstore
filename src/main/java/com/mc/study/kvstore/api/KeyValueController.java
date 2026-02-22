@@ -1,6 +1,7 @@
 package com.mc.study.kvstore.api;
 
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,6 +11,7 @@ import com.mc.study.kvstore.service.KeyValueService;
 @RequestMapping("/kv")
 public class KeyValueController {
 
+    private static final Logger logger = LoggerFactory.getLogger(KeyValueController.class);
     private final KeyValueService service;
 
     public KeyValueController(KeyValueService service) {
@@ -18,15 +20,16 @@ public class KeyValueController {
 
     @PutMapping("/{key}")
     public ResponseEntity<Void> put(@PathVariable String key,
-                                    @RequestBody String value) {
-        service.put(key, value);
+            @RequestBody PutRequest request) {
+        logger.info("Received PUT request for key: {}, value: {}", key, request.value());
+        service.put(key, request.value());
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("/{key}")
-    public ResponseEntity<String> get(@PathVariable String key) {
+    public ResponseEntity<GetResponse> get(@PathVariable String key) {
         return service.get(key)
-                .map(ResponseEntity::ok)
+                .map(value -> ResponseEntity.ok(new GetResponse(value)))
                 .orElse(ResponseEntity.notFound().build());
     }
 

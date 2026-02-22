@@ -1,8 +1,10 @@
 package com.mc.study.kvstore.log;
 
+import java.util.stream.Stream;
+
 public interface LogStore {
 
-    void append(String operation);
+    void append(LogEntry entry);
 
-    void replay();
+    Stream<LogEntry> replay();
 }

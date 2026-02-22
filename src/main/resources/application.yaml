@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: kvstore
+
+kvstore:
+  node:
+    id: node1
+  cluster:
+    peers: http://localhost:8081,http://localhost:8082
+  log:
+    path: kv.log
