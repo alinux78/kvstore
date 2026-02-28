@@ -8,10 +8,10 @@ import java.util.List;
 @Component
 public class NodeConfig {
 
-    @Value("${kvstore.node.id}")
+    @Value("${kv.node.id}")
     private String nodeId;
 
-    @Value("#{'${kvstore.cluster.peers:}'.split(',')}")
+    @Value("#{'${kv.cluster.peers:}'.split(',')}")
     private List<String> peers;
 
     public String nodeId() {

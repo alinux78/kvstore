@@ -2,7 +2,7 @@ spring:
   application:
     name: kvstore
 
-kvstore:
+kv:
   node:
     id: node1
   cluster:
